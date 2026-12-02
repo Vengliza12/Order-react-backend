@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import {
   optionalStoreIdPipe,
@@ -18,6 +19,7 @@ import { ProductsService } from './products.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { ProductValidationPipe } from './dto/product-validation.pipe.js';
+import { ProductEditGuard } from './product-edit.guard.js';
 
 @Controller('products')
 export class ProductsController {
@@ -39,6 +41,7 @@ export class ProductsController {
   }
 
   @Patch(':id')
+  @UseGuards(ProductEditGuard)
   update(
     @Param('id', RecordIdPipe) id: number,
     @Body(ProductValidationPipe) updateProductDto: UpdateProductDto,

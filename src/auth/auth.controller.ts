@@ -9,15 +9,9 @@ import {
   HttpCode,
   HttpStatus,
   Post,
-  UnauthorizedException,
 } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
-
-function readBearerToken(authorization: string | undefined) {
-  const token = /^Bearer ([\w-]+)$/i.exec(authorization ?? '')?.[1];
-  if (!token) throw new UnauthorizedException('Bearer token required');
-  return token;
-}
+import { readBearerToken } from './bearer-token.js';
 
 @Controller('auth')
 export class AuthController {

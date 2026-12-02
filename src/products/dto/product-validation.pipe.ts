@@ -2,7 +2,6 @@ import { Injectable } from '@nestjs/common';
 import type { ArgumentMetadata, PipeTransform } from '@nestjs/common';
 import {
   readBody,
-  readInteger,
   readMoney,
   readText,
   storeIdPipe,
@@ -13,7 +12,6 @@ const fields = {
   name: (value: unknown) => readText('name', 100, value),
   category: (value: unknown) => readText('category', 100, value),
   price: (value: unknown) => readMoney('price', value),
-  stock: (value: unknown) => readInteger('stock', 0, value),
 };
 
 @Injectable()

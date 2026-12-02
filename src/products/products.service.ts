@@ -19,8 +19,6 @@ export class ProductsService {
       name: product.name,
       category: product.category,
       price: product.price,
-      stock: product.stock,
-      status: product.stock > 0 ? 'Available' : 'Out of stock',
       createdAt: product.createdAt,
       updatedAt: product.updatedAt,
     };

@@ -8,5 +8,6 @@ import { AuthService } from './auth.service.js';
   imports: [UsersModule, RolesModule],
   controllers: [AuthController],
   providers: [AuthService],
+  exports: [AuthService],
 })
 export class AuthModule {}

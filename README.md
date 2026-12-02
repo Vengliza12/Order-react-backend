@@ -82,13 +82,13 @@ Use `products` or `orders` for `{resource}`. List requests accept an optional
   "storeId": "7e2e9ec2-27cf-4c29-bf74-6301c917b068",
   "name": "Iced Latte",
   "category": "Coffee",
-  "price": 3.5,
-  "stock": 28
+  "price": 3.5
 }
 ```
 
-The API derives product status from stock. Patch any of `name`, `category`,
-`price`, or `stock`.
+`PATCH /products/:id` accepts `name`, `category`, or `price`. Send
+`Authorization: Bearer <accessToken>` from an Admin, Administrator, or Owner
+session. The database retains legacy stock values.
 
 **Create an order**
 
@@ -102,7 +102,8 @@ The API derives product status from stock. Patch any of `name`, `category`,
 }
 ```
 
-Use the ID of an existing store. Orders start as `Pending`. Patch `status` to
+Use the ID of an existing store. Set `items` to a positive whole number independent
+of the product catalog. Orders start as `Pending`. Patch `status` to
 `Pending`, `Preparing`, `Completed`, or `Cancelled`. You can also patch
 `customer`, `items`, `total`, or `sugarLevel`. Sugar level is optional and
 accepts `0%`, `25%`, `50%`, `75%`, `100%`, or `null`.

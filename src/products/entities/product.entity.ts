@@ -36,8 +36,16 @@ export class Product {
   @Column(moneyColumn)
   price: number;
 
-  @Column({ type: 'integer' })
-  stock: number;
+  // Preserve existing stock data when TypeORM synchronizes the schema.
+  @Column({
+    name: 'stock',
+    type: 'integer',
+    default: 0,
+    select: false,
+    insert: false,
+    update: false,
+  })
+  private legacyStock: number;
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
